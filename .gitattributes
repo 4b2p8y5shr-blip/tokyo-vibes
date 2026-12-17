@@ -1,0 +1,13 @@
+# Données binaires du jeu : jamais de conversion de fins de ligne
+*.bin binary
+*.wasm binary
+*.glb binary
+*.splat binary
+*.mp3 binary
+*.jpg binary
+*.png binary
+*.webp binary
+# Scripts Windows en CRLF, le reste en LF
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf

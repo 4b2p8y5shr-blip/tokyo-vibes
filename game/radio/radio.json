@@ -1,0 +1,13 @@
+{
+  "_aide": "Pour ajouter ta musique : dépose tes fichiers .mp3 dans ce dossier radio/, puis ajoute leur nom dans la liste \"tracks\" d'une station (ex. \"mon-titre.mp3\" ou {\"file\":\"mon-titre.mp3\",\"title\":\"Mon titre\",\"artist\":\"Moi\"}). Une station sans morceau est ignorée. \"ident\" (facultatif) est le jingle joué quand on tombe sur la station.",
+  "stations": [
+    {"name": "NEON FM", "freq": "88.1", "ident": "id_neon.mp3",
+     "tracks": [{"file": "neon-citylights.mp3", "title": "City Lights", "artist": "Tokyo Vibes Orchestra"}]},
+    {"name": "LO-FI 東京", "freq": "76.4", "ident": "id_lofi.mp3",
+     "tracks": [{"file": "lofi-rainywindow.mp3", "title": "Rainy Window", "artist": "Tokyo Vibes Orchestra"}]},
+    {"name": "KABUKI BEATS", "freq": "91.7", "ident": "id_kabuki.mp3",
+     "tracks": [{"file": "kabuki-neonrush.mp3", "title": "Neon Rush", "artist": "Tokyo Vibes Orchestra"}]},
+    {"name": "MA RADIO", "freq": "99.9",
+     "tracks": []}
+  ]
+}

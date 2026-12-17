@@ -1,0 +1,10 @@
+# Généré par tools/make_debug_build.py et les tests (captures)
+build/
+
+# Splat de test inactif (8,5 Mo, pas une vraie capture) : splats.json le déclare « actif: false »
+game/splats/*.splat
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

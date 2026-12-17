@@ -1,0 +1,18 @@
+{
+ "casual_m": {
+  "n": "casual_m_n.jpg",
+  "d": "casual_m_d.jpg"
+ },
+ "coat_f": {
+  "n": "coat_f_n.jpg",
+  "d": "coat_f_d.jpg"
+ },
+ "skirt_f": {
+  "n": "skirt_f_n.jpg",
+  "d": "skirt_f_d.jpg"
+ },
+ "suit_m": {
+  "n": "suit_m_n.jpg",
+  "d": "suit_m_d.jpg"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "tile_m": 24,
+ "cells": 8,
+ "styles": [
+  "bureaux_mur_rideau",
+  "mansion_beige",
+  "bureaux_granit",
+  "carrelage_brun",
+  "mansion_grise",
+  "zakkyo_carrelage",
+  "hotel_affaires",
+  "bardage_nervure",
+  "lames_bois",
+  "mansion_blanche_verre",
+  "carrelage_blanc_bandeaux",
+  "carrelage_brun_bandeau",
+  "panneaux_prefa",
+  "coursive",
+  "beton_showa",
+  "parking_persiennes",
+  "danchi",
+  "bardage_clin",
+  "grand_magasin",
+  "hotel_loisirs"
+ ]
+}
