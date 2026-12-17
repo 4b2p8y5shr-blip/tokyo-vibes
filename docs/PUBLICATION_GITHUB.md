@@ -3,6 +3,11 @@
 Le dépôt GitHub contient ce dossier `app/tokyo-vibes-v1/`. GitHub Pages sert le jeu (`game/`) à l'adresse
 `https://<compte>.github.io/<dépôt>/`. Aucun serveur à installer : n'importe qui ouvre le lien et joue.
 
+**Publication actuelle (2026-12-17) :**
+- dépôt : https://github.com/4b2p8y5shr-blip/tokyo-vibes
+- jeu : https://4b2p8y5shr-blip.github.io/tokyo-vibes/
+- Vérifiée en ligne : 131 fichiers chargés, aucune requête en échec, aucune erreur dans la console. La partie démarre.
+
 ## Ce qui est déjà prêt
 - `.github/workflows/pages.yml` : à chaque push sur `main`, GitHub publie `game/` sur Pages.
 - `.gitignore` : exclut `build/` (fichiers générés) et le splat de test inactif (`game/splats/*.splat`). Le dépôt fait environ 70 Mo et aucun fichier ne dépasse 10,4 Mo (limite GitHub : 100 Mo par fichier).
