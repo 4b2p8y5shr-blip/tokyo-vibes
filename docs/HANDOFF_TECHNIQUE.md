@@ -230,6 +230,41 @@ Les numéros de ligne sont ceux de la v21. Les en-têtes `/* ===== … ===== */`
   - `SHK.routes` : 2 itinéraires trouvés automatiquement par Dijkstra sur le graphe des voies, avec une pénalité pour les virages et des aiguillages limités à 0,35 rad ;
   - `SHK.trains` : les rames, mises à jour par `updShinkansen(dt, D)` dans la boucle ;
   - géométrie procédurale : profil balayé, nez lofté, couleurs par sommet.
+- **Affluence et parapluies (déc. 2026) :**
+  - `PDH` donne l'affluence par heure (creux 0,2 vers 4 h, pointes 1 à 8 h et 18–19 h). `PDEN.k` est interpolé dans `updRfx`, × 0,85 sous la pluie.
+  - Chaque piéton a un tirage `p.dk`. Si `p.dk > PDEN.k`, le piéton passe à l'état `away` (rangé en x = z = 1e5, ni dessiné, ni agent) ; il revient en `walk` sur son arête quand l'affluence remonte. Ces bascules ne se font **qu'hors champ** (à plus de 45 m et hors du frustum, ou au-delà de `PDRAW`). Les états `alley`, `chat`, les agents et les humains du pool ne partent jamais.
+  - Parapluie (`drawPed`) : sous la pluie, ouvert si `p.uo < 0,88 × UMB.k`. `UMB.k` monte en ~10 s, donc les parapluies s'ouvrent progressivement. Par grand soleil, quelques ombrelles (`p.um && p.uo < 0,14`). Sinon, fermé. Le téléphone est masqué quand le parapluie est ouvert.
+
+### Ambiance sonore de la ville (déc. 2026)
+- **Section « city soundscape »**, juste après `sfx`. Tout passe par `CS.bus` → `ambG`, donc l'étouffement en intérieur (`muffle`) s'applique.
+- **`csZones(x, z)`**, appelée toutes les 0,5 s à la position du joueur ou de sa voiture, renvoie des poids de 0 à 1, lissés dans `CS.w` :
+  - `blvd` : route de rang ≥ 4 proche et trafic dense ;
+  - `alley` : ruelle animée. Elle vient de trois sources : une rue de rang ≤ 1 ; un tracé piéton `alleys` (segments mis en cache dans `CS.aSeg`) ; ou moins de 25–70 m d'un lieu nocturne `CSLIFE` (Golden Gai, Omoide Yokocho, Kabukicho, Ichibangai, Nichōme). Ce dernier cas existe parce que les ruelles du Golden Gai ne sont pas dans les données ;
+  - `crowd` : piétons dans un rayon de 40 m ;
+  - `life` : proximité d'un lieu nocturne ;
+  - `park` : Gyoen ou `WILD` ;
+  - `sta` : gare ;
+  - `under` : sous le viaduc.
+- **`csTick`** règle le gain des boucles : rumeur de trafic, pneus, chaussée mouillée, murmure de foule, vent, feuillage, grondement sous le viaduc, bourdonnement des néons, réverbération. Il déclenche aussi des événements :
+  - voitures qui passent, scooters, klaxons ;
+  - signaux sonores des passages piétons (`pedWalk`) ;
+  - fragments de voix filtrés (`csGrain`) ;
+  - carillon de porte et « いらっしゃいませ » près des boutiques ;
+  - arcade et verres la nuit ;
+  - moineaux, corbeaux, grillons ;
+  - mélodie de quai (originale) et annonce indistincte en gare ;
+  - claquement des rails au passage des trains (`SHK.trains[].near`).
+- Le son se coupe en pause et dans les sous-scènes. Il est réduit dans la tour et l'appartement.
+
+### Rendu (déc. 2026)
+- Les passes s'enchaînent ainsi : bloom → OutputPass → `gradeP` → `smaaP` ou `fxaaP`.
+  - `gradeP` : étalonnage néon (split toning, saturation, courbe en S, vignette, grain). `?grade=0` le coupe.
+  - Anticrénelage : `smaaP` (SMAA) au niveau GFX > 0, `fxaaP` (FXAA) au niveau 0 ; c'est `aaApply()` qui choisit. `?aa=0` le coupe.
+- **Résolution adaptative :** `GFX.rs` vaut de 0,7 à 1, appliqué par `applyRes()`. `gfxMon` le baisse de 0,1 sous 40 fps et le remonte au-dessus de 56 fps, mais pas dans les 20 s qui suivent une baisse. Le niveau GFX ne baisse qu'une fois `rs` au minimum. `?rs=0` désactive.
+- **Chaussée mouillée :**
+  - `WET.k` suit la pluie et baisse la rugosité du sol et des trottoirs.
+  - `RFX` dessine jusqu'à 360 traînées additives de reflets sous les lampadaires (`lampObjs`), les vitrines (`shops`) et les distributeurs (`vend`), recalculées une image sur deux. `?wet=0` les coupe.
+- Écartés pour l'instant : les ombres en cascade (CSM), à cause du patch de shader PCSS et du coût sur les GPU modestes ; les textures KTX2, car il faudrait installer les outils de conversion `toktx`/`basisu`.
 
 ### État global
 - `S` : état de jeu (mode, argent, énergie, inventaire, `tod` = heure, `inTower`, `inApt`, `sub`, `ui`…).
@@ -342,7 +377,8 @@ cd game && python3 ../data-pipeline/preview.py   # → preview.png
 
 ## 10. Publication
 
-- **Artifact actuel :** la version jouable est publiée sur claude.ai sous le titre « Tokyo Vibes » (slug `7b78d836-5ca3-4444-b4f0-d35f22a4a63a`, version v21 `1796553150-dfe9`).
+- **GitHub Pages (version de référence) :** https://4b2p8y5shr-blip.github.io/tokyo-vibes/. Chaque push sur `main` publie `game/`. Avant de pousser, lancer `tools/check_pages.py`. Le mode d'emploi est dans `docs/PUBLICATION_GITHUB.md`.
+- **Ancien artifact :** une version plus ancienne existe sur claude.ai, sous le titre « Tokyo Vibes » (slug `7b78d836-5ca3-4444-b4f0-d35f22a4a63a`, v21).
 - **Ailleurs :** on peut publier le contenu de `game/` tel quel sur n'importe quel hébergement statique (GitHub Pages, Netlify…). L'`importmap` charge Three.js depuis jsDelivr.
 
 ## 11. Historique récent
@@ -355,3 +391,9 @@ cd game && python3 ../data-pipeline/preview.py   # → preview.png
   - Sky deck de la Tokyu Kabukicho Tower ;
   - retrait du métro aérien, de la grande roue, de l'horloge de Ginza et de la rivière.
 - **v21 :** voies sur un viaduc fermé avec passages routiers dessous ; 2 Shinkansen ; suppression des lanternes et fils flottants.
+- **Déc. 2026 (GitHub Pages) :**
+  - ambiance sonore par zone : boulevard, carrefour, ruelle animée, parc, gare, sous le viaduc ;
+  - anticrénelage SMAA/FXAA, étalonnage néon, résolution adaptative ;
+  - chaussée mouillée avec reflets ;
+  - affluence selon l'heure ;
+  - parapluies seulement sous la pluie.
