@@ -3,7 +3,7 @@
 Jeu d'exploration urbaine en 3D dans le navigateur, situé dans 3 km² du vrai Shinjuku (Tokyo).
 
 ## Jouer
-- **En ligne :** `https://<compte>.github.io/<dépôt>/`. C'est l'adresse GitHub Pages, une fois le dépôt publié (voir `docs/PUBLICATION_GITHUB.md`). Navigateur conseillé : Chrome ou Edge récent, sur un ordinateur avec une carte graphique.
+- **En ligne :** https://4b2p8y5shr-blip.github.io/tokyo-vibes/ (GitHub Pages, voir `docs/PUBLICATION_GITHUB.md`). Navigateur conseillé : Chrome ou Edge récent, sur un ordinateur avec une carte graphique.
 - **En local (Windows) :** double-cliquer sur `Lancer le jeu.bat` (ici ou dans `game/`).
   - Il démarre un petit serveur local et ouvre le jeu dans le navigateur.
   - Garder sa fenêtre ouverte pendant la partie.
